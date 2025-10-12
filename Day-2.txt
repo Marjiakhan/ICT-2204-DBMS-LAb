@@ -1,0 +1,232 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| world              |
++--------------------+
+6 rows in set (0.00 sec)
+
+mysql> notee
+mysql> CREATE DATABASE IIT_14;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> Show databases;
++--------------------+
+| Database           |
++--------------------+
+| iit_14             |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| world              |
++--------------------+
+7 rows in set (0.00 sec)
+
+mysql> USE IIT_14;
+Database changed
+mysql> CREATE TABLE Student(
+    -> Student_ID INT,
+    -> Student_Name VARCHAR(30),
+    -> Session VARCHAR(10),
+    -> CGPA FLOAT(5,2),
+    -> GENDER VARCHAR(7),MOBILE_PHONE VARCHAR(15),
+    -> Email VARCHAR(100),
+    -> DOB DATE);
+Query OK, 0 rows affected, 1 warning (0.03 sec)
+
+mysql> SHOW TABLES;
++------------------+
+| Tables_in_iit_14 |
++------------------+
+| student          |
++------------------+
+1 row in set (0.01 sec)
+
+mysql> DESCRIBE Student;
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| Student_ID   | int          | YES  |     | NULL    |       |
+| Student_Name | varchar(30)  | YES  |     | NULL    |       |
+| Session      | varchar(10)  | YES  |     | NULL    |       |
+| CGPA         | float(5,2)   | YES  |     | NULL    |       |
+| GENDER       | varchar(7)   | YES  |     | NULL    |       |
+| MOBILE_PHONE | varchar(15)  | YES  |     | NULL    |       |
+| Email        | varchar(100) | YES  |     | NULL    |       |
+| DOB          | date         | YES  |     | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> CREATE TABLE (cust_ID INT NOT NULL, CUST_NAME VARCHAR(10));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(cust_ID INT NOT NULL, CUST_NAME VARCHAR(10))' at line 1
+mysql> CREATE TABLE CUST(CUST_ID INT NOT NULL, CUST_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME)VALUES(1,'MARJIA');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM CUST;
++---------+-----------+
+| CUST_ID | CUST_NAME |
++---------+-----------+
+|       1 | MARJIA    |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql> DROP TABLE CUST;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT * FROM CUST;
+ERROR 1146 (42S02): Table 'iit_14.cust' doesn't exist
+mysql> CREATE TABLE CUST(CUST_ID INT UNIQUE,CUST_NAME VARCHAR(1,'MARJIA');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ','MARJIA')' at line 1
+mysql> CREATE TABLE CUST(CUST_ID INT UNIQUE, CUST_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME)VALUES(1,'MARJIA');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM CUST;
++---------+-----------+
+| CUST_ID | CUST_NAME |
++---------+-----------+
+|       1 | MARJIA    |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql> DROP TABLE CUST;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>  CREATE TABLE CUST(CUST_ID INT, CUST_NAME VARCHAR(10),UNIQUE(CUST_ID));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME)VALUES(1,'MARJIA');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM CUST;
++---------+-----------+
+| CUST_ID | CUST_NAME |
++---------+-----------+
+|       1 | MARJIA    |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql>  DROP TABLE CUST;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE CUST(CUST_ID INT, CUST_NAME VARCHAR(10),CONSTRAINT uc_cust_id UNIQUE(CUST_ID));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql>  INSERT INTO CUST(CUST_ID, CUST_NAME)VALUES(2,'MARJIA KHAN');
+ERROR 1406 (22001): Data too long for column 'CUST_NAME' at row 1
+mysql>  CREATE TABLE task_1(
+    -> ID INT,
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 2
+mysql> CREATE TABLE TASK(
+    -> ID INT NOT NULL UNIQUE,
+    -> NAME VARCHAR(50) NOT NULL UNIQUE);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO TASK(ID,NAME)
+    -> VALUES(1,'DAVID');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FORM TASK;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FORM TASK' at line 1
+mysql> DROP TABLE TUSK;
+ERROR 1051 (42S02): Unknown table 'iit_14.tusk'
+mysql> CREATE TABLE USER(CUST_ID INT PRIMARY KEY, CUST_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO USER(ID,NAME)VALUES(1,'MARJIA');
+ERROR 1054 (42S22): Unknown column 'ID' in 'field list'
+mysql> INSERT INTO USER(CUST_ID,CUST_NAME)VALUES(1,'DINA');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> DROP TABLE USER;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE USER(CUST_ID INT, CUST_NAME VARCHAR(10),PRIMARY KEY(CUST_ID));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO USER(CUST_ID, CUST_NAME)VALUES(2,'MARJIA KHAN');
+ERROR 1406 (22001): Data too long for column 'CUST_NAME' at row 1
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> CREATE TABLE UTV(CUST_ID INT PRIMARY KEY, CUST_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO UTV(CUST_ID, CUST_NAME)VALUES(2,'MARJIA KHAN');
+ERROR 1406 (22001): Data too long for column 'CUST_NAME' at row 1
+mysql> INSERT INTO UTV(CUST_ID, CUST_NAME)VALUES(2,'MARJIA');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT FROM * UTV;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM * UTV' at line 1
+mysql> DROP TABLE UTV;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE UTV(CUST_ID INT, CUST_NAME VARCHAR(10),CONSTRAINT uc_cust_id PRIMARY KEY(CUST_ID));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO UTV(CUST_ID, CUST_NAME)VALUES(2,'MARJIA KHAN');
+ERROR 1406 (22001): Data too long for column 'CUST_NAME' at row 1
+mysql>  INSERT INTO UTV(CUST_ID, CUST_NAME)VALUES(2,'MARJIA');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO UTV(CUST_ID, CUST_NAME)VALUES(2,'MARJIA')
+    -> ;
+ERROR 1062 (23000): Duplicate entry '2' for key 'utv.PRIMARY'
+mysql> 
+mysql> 
+mysql>  DROP TABLE UTV;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>  CREATE TABLE UTV(CUST_ID INT, CUST_NAME VARCHAR(10),PRIMARY KEY(CUST_ID));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO UTV(CUST_ID, CUST_NAME)VALUES(2,'MARJIA');
+Query OK, 1 row affected (0.00 sec)
+
+mysql>  INSERT INTO UTV(CUST_ID, CUST_NAME)VALUES(2,'MARJIA');
+ERROR 1062 (23000): Duplicate entry '2' for key 'utv.PRIMARY'
+mysql> 
+mysql> 
+mysql> DROP TABLE UTV;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> INSERT INTO UTV(CUST_ID, CUST_NAME)VALUES(2,'MARJIA')
+    -> ;
+ERROR 1146 (42S02): Table 'iit_14.utv' doesn't exist
+mysql> CREATE TABLE UTV(CUST_ID INT PRIMARY KEY, CUST_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO UTV(CUST_ID, CUST_NAME)VALUES(2,'MARJIA');
+Query OK, 1 row affected (0.00 sec)
+
+mysql>  INSERT INTO UTV(CUST_ID, CUST_NAME)VALUES(2,'MARJIA');
+ERROR 1062 (23000): Duplicate entry '2' for key 'utv.PRIMARY'
+mysql> NOTEE

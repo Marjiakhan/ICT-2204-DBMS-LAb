@@ -1,0 +1,433 @@
+mysql> USE iit_14;
+Database changed
+mysql> SHOW TABLES;
++------------------+
+| Tables_in_iit_14 |
++------------------+
+| cust             |
+| student          |
+| task             |
+| user             |
+| utv              |
++------------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT * FROM CUST;
+Empty set (0.00 sec)
+
+mysql> INSERT INTO CUST(CUST_ID,CUST_NAME) VALUES (3,'FAYEZA');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM CUST;
++---------+-----------+
+| CUST_ID | CUST_NAME |
++---------+-----------+
+|       3 | FAYEZA    |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql> CREATE TABLE FAVOURITE(
+    -> ID INT;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 2
+mysql> CREATE TABLE STU(
+    -> ID INT,
+    -> CODE VARCHAR(20),
+    -> NAME VARCHAR(30),
+    -> AGE TINYINT,
+    -> SEMESTER VARCHAR (5),
+    -> PRIMARY KEY (ID,CODE));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> CREATE TABLE USER_TYPE(USER_TYPE ID INT PRIMARY KEY,USER_TYPE VARCHAR(20)); 
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ID INT PRIMARY KEY,USER_TYPE VARCHAR(20))' at line 1
+mysql>  CREATE TABLE USER_TYPE(USER_TYPE ID INT PRIMARY KEY,USER_TYPE_NAME VARCHAR(20));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ID INT PRIMARY KEY,USER_TYPE_NAME VARCHAR(20))' at line 1
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> CREATE TABLE USER_TYPE(
+    -> UI_ID INT PRIMARY KEY,
+    -> UI_NAME VARCHAR(30));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> DROP TABLE USER_TYPE;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE TABLE USER_TYPE(
+    -> UI_ID INT PRIMARY KEY,
+    -> UI_NAME VARCHAR(20));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO USER_TYPE(UI_ID,UI_NAME) VALUES (1,'ABC');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO USER_TYPE(UI_ID,UI_NAME) VALUES (2,'DEF');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO USER_TYPE(UI_ID,UI_NAME) VALUES (3,'GHI');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO USER_TYPE(UI_ID,UI_NAME) VALUES (4,'JKL');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> CREATE TABLE USER_1(
+    -> ID INT PRIMARY KEY,
+    -> NAME VARCHAR(30),
+    -> DOB DATE,
+    -> UI_ID INT,FOREIGN KEY(UI_ID) REFERENCES USER_TYPE(UI_ID));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> INSERT INTO USER_1(ID,NAME,DOB,UI_ID) VALUES (102,'RTY','2000-01-01',5);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit_14`.`user_1`, CONSTRAINT `user_1_ibfk_1` FOREIGN KEY (`UI_ID`) REFERENCES `user_type` (`UI_ID`))
+mysql> INSERT INTO USER_1(ID,NAME,DOB,UI_ID) VALUES (102,'RTY','2000-01-01',1);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql>  CREATE TABLE USER_1(
+    ->     -> ID INT PRIMARY KEY,
+    ->     -> NAME VARCHAR(30),
+    ->     -> DOB DATE,
+    -> ;    -> UI_ID INT,FOREIGN KEY(UI_ID) REFERENCES USER_TYPE(UI_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> ID INT PRIMARY KEY,
+    -> NAME VARCHAR(30),
+    -> DOB DATE,' at line 2
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> UI_ID INT,FOREIGN KEY(UI_ID) REFERENCES USER_TYPE(UI_ID))' at line 1
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> CREATE TABLE USER_2(
+    -> US_ID,
+    -> US_;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',
+US_' at line 2
+mysql> CREATE TABLE USER_2(
+    -> US_ID INT PRIMARY KEY,
+    -> US_NAME VARCHAR(30),
+    -> US_DOB DATE,
+    -> UI_ID INT,CONSTRAINT fk_user_type_id FOREIGN KEY(UI_ID) REFERENCE USER_TYPE(UI_ID);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'REFERENCE USER_TYPE(UI_ID)' at line 5
+mysql>  CREATE TABLE USER_2(
+    ->     -> US_ID INT PRIMARY KEY,
+    ->     -> US_NAME VARCHAR(30),
+    ->     -> US_DOB DATE,
+    ->     -> UI_ID INT,CONSTRAINT fk_user_type_id FOREIGN KEY(UI_ID) REFERENCE USER_TYPE(UI_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> US_ID INT PRIMARY KEY,
+    -> US_NAME VARCHAR(30),
+    -> US_DOB DATE,
+    ->' at line 2
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> CREATE TABLE BACKERY_1(
+    -> ITEM INT PRIMARY KEY,
+    -> ITEM_TYPE VARCHAR(50));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO BACKERY_1(ITEM,ITEM_TYPE) VALUES (1,'PASTRY');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO BACKERY_1(ITEM,ITEM_TYPE) VALUES (2,'COOKIE');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO BACKERY_1(ITEM,ITEM_TYPE) VALUES (3,'BROWNIE');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SHOW TABLES BACKERY_1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'BACKERY_1' at line 1
+mysql> SHOW TABLES;
++------------------+
+| Tables_in_iit_14 |
++------------------+
+| backery_1        |
+| cust             |
+| stu              |
+| student          |
+| task             |
+| user             |
+| user_1           |
+| user_type        |
+| utv              |
++------------------+
+9 rows in set (0.00 sec)
+
+mysql> DECRIBE BACKERT_1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'DECRIBE BACKERT_1' at line 1
+mysql> DESCRIBE BACKERY_1;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| ITEM      | int         | NO   | PRI | NULL    |       |
+| ITEM_TYPE | varchar(50) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> CREATE TABLE BACKERY_2(
+    -> ITEM INT PRIMARY KEY,
+    -> ITEM_TYPE VARCHAR(50),
+    -> COST INT);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE TABLE BACKERY_3(
+    -> ITEM INT PRIMARY_KEY,
+    -> ITEM_TYPE VARCHAR(50),
+    -> COST INT,
+    -> ITEM INT,FOREIGN KEY(ITEM) REFERENCES USER_TYPE(ITEM));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'PRIMARY_KEY,
+ITEM_TYPE VARCHAR(50),
+COST INT,
+ITEM INT,FOREIGN KEY(ITEM) REFEREN' at line 2
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> CREATE TABLE TEST1(TEST_ID INT,TEST_NAME VARCHAR(20),AGE SMALLINT,CHECK(AGE>=18));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID,TEST_NAME,AGE) VALUES (101,'ASD',21);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID,TEST_NAME,AGE) VALUES (101,'ASD',12);
+ERROR 3819 (HY000): Check constraint 'test1_chk_1' is violated.
+mysql> 
+mysql>  CREATE TABLE BACKERY_4(
+    -> ITEM_1 INT PRIMARY_KEY,
+    -> ITEM_TYPE VARCHAR(50),
+    ->     -> COST INT,
+    ->     -> ITEM INT,FOREIGN KEY(ITEM) REFERENCES USER_TYPE(ITEM));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'PRIMARY_KEY,
+ITEM_TYPE VARCHAR(50),
+    -> COST INT,
+    -> ITEM INT,FOREIGN KEY' at line 2
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> DROP TABLE TEST1;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE TEST1(
+    -> TEST_ID INT,
+    -> TEST_NAME VARCHAR(20),
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 3
+mysql> DROP TABLE TEST1;
+ERROR 1051 (42S02): Unknown table 'iit_14.test1'
+mysql> DROP TABLE TEST1;
+ERROR 1051 (42S02): Unknown table 'iit_14.test1'
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> CREATE TABLE TEST1(
+    -> ID INT,
+    -> NAME VARCHAR(30),
+    -> SALARY INT DEFAULT 25000);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO TEST1(ID,NAME,SALARY) VALUES (1,'MARJIA',20000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO TEST1(ID,NAME,SALARY) VALUES (2,'DINA');
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> INSERT INTO TEST1(ID,NAME) VALUES (2,'DINA');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM TEST1;
++------+--------+--------+
+| ID   | NAME   | SALARY |
++------+--------+--------+
+|    1 | MARJIA |  20000 |
+|    2 | DINA   |  25000 |
++------+--------+--------+
+2 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> CREATE TABLE EMPLOYEE(TEST_ID INT,TEST_NAME VARCHAR(20),AGE SMALLINT,CHECK(AGE>=18));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO EMPLOYEE(TEST_ID,TEST_NAME,AGE) VALUES (101,'MARJIA',25);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO EMPLOYEE(TEST_ID,TEST_NAME,AGE) VALUES (101,'MARJIA',10);
+ERROR 3819 (HY000): Check constraint 'employee_chk_1' is violated.
+mysql> 
+mysql> 
+mysql> 
+mysql> SELECT * FROM EMPLOYEE;
++---------+-----------+------+
+| TEST_ID | TEST_NAME | AGE  |
++---------+-----------+------+
+|     101 | MARJIA    |   25 |
++---------+-----------+------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> CREATE TABLE STU1(
+    -> STU1_ID INT PRIMARY KEY,
+    -> STU1_NAME VARCHAR(20));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO STU1(STU1_ID,STU1_NAME) VALUES (1,'MARJIA');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO STU1(STU1_ID,STU1_NAME) VALUES (2,'KHAN');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO STU1(STU1_ID,STU1_NAME) VALUES (3,'DINA');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> CREATE TABLE STU2(
+    -> ID INT PRIMARY KEY,
+    -> NAME VARCHAR(30),
+    -> DOB DATE,
+    -> STU1_ID INT, FOREIGN KEY(STU1_ID)REFERENCE STU1(STU1_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'REFERENCE STU1(STU1_ID))' at line 5
+mysql> CREATE TABLE STU2(
+    -> ID INT PRIMARY KEY,
+    -> NAME VARCHAR(30),
+    -> DOB DATE,
+    -> STU1_ID INT,
+    -> FOREIGN KEY(STU1_ID)REFERENCE STU1(STU1_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'REFERENCE STU1(STU1_ID))' at line 6
+mysql> CREATE TABLE STU2(
+    ->     -> ID INT PRIMARY KEY,
+    ->     -> NAME VARCHAR(30),
+    ->     -> DOB DATE,
+    ->     -> STU1_ID INT,
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> ID INT PRIMARY KEY,
+    -> NAME VARCHAR(30),
+    -> DOB DATE,
+    -> STU1_ID ' at line 2
+mysql>  CREATE TABLE STU2(
+    -> NAME VARCHAR(30),
+    ->  DOB DATE,
+    -> ID INT PRIMARY KEY,
+    ->  STU1_ID INT,
+    -> FOREIGN KEY(STU1_ID)REFERENCES STU1(STU1_ID));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO STU2(NAME,DOB,ID,STU2_ID)VALUES('MARJIA','2004-08-08',100,1);
+ERROR 1054 (42S22): Unknown column 'STU2_ID' in 'field list'
+mysql> INSERT INTO STU2(NAME,DOB,ID,STU1_ID)VALUES('MARJIA','2004-08-08',100,1);
+Query OK, 1 row affected (0.00 sec)
+
+mysql>  INSERT INTO STU2(NAME,DOB,ID,STU1_ID)VALUES('MARJIA','2004-08-08',100,5);
+ERROR 1062 (23000): Duplicate entry '100' for key 'stu2.PRIMARY'
+mysql> 
+mysql> 
+mysql> CREATE TABLE STU3(
+    -> ID INT PRIMARY KEY,
+    -> NAME VARCHAR(30),
+    -> DOB DATE,
+    -> STU1_ID INT,
+    -> CONSTRAINT fk_STU1_ID FOREIGN KEY(STU1_ID)REFERENCES STU1(STU1_ID));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO STU3(ID,NAME,DOB,STU1_ID) VALUES (10,'MARJIA','2000-01-01',1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO STU3(ID,NAME,DOB,STU1_ID) VALUES (10,'MARJIA','2000-01-01',5);
+ERROR 1062 (23000): Duplicate entry '10' for key 'stu3.PRIMARY'
